@@ -1,0 +1,81 @@
+﻿@model List<Ecommerce.Controllers.CategoryProductsViewModel>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">Công nghệ mới nhất 2025</h1>
+                <p class="hero-subtitle">Khám phá những sản phẩm công nghệ hiện đại với giá tốt nhất thị trường</p>
+                <a href="#products" class="btn btn-light hero-btn">Mua ngay</a>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="text-center">
+                    <img src="https://placehold.co/600x400/ffffff/667eea?text=Tech+Store+2025" alt="Tech Store" class="img-fluid rounded-3" style="box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="products">
+    <div class="offers-banner">
+        <h3 class="offers-title">🎉 Ưu đãi đặc biệt</h3>
+        <p class="offers-text">Giảm giá lên đến 30% cho tất cả sản phẩm công nghệ mới nhất. Áp dụng đến hết tháng 12/2025</p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <h4>Đang tải sản phẩm...</h4>
+            <p class="text-muted">Vui lòng chờ trong giây lát</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var categoryGroup in Model)
+        {
+            @if (categoryGroup.Products.Any())
+            {
+                <div class="category-section">
+                    <div class="category-header">
+                        <h2 class="category-title">@categoryGroup.Category.Name</h2>
+                        <a href="#" class="view-all-btn">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <p class="category-description mb-4">@categoryGroup.Category.Description</p>
+
+                    <div class="row">
+                        @foreach (var product in categoryGroup.Products)
+                        {
+                            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                                <div class="card product-card">
+                                    <div style="height: 220px; overflow: hidden;">
+                                        <img src="@product.ImageUrl" class="product-image" alt="@product.Name" onerror="this.src='https://via.placeholder.com/300x200?text=Ảnh+lỗi'">
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="product-title">@product.Name</h5>
+                                        <p class="product-description">@product.Description</p>
+                                        <div class="product-price">@product.Price.ToString("N0") ₫</div>
+                                        <div class="product-actions">
+                                            <a asp-action="ProductDetail" asp-route-id="@product.Id" class="btn btn-detail">
+                                                <i class="bi bi-eye"></i> Chi tiết
+                                            </a>
+                                            <button class="btn btn-add-cart add-to-cart" data-product-id="@product.Id">
+                                                <i class="bi bi-cart-plus"></i> Thêm giỏ
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    }
+</div>
